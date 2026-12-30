@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <meta
+      name="description"
+      content="Suite's marketing and sales automations help you scale your outreach to get more leads for your company. Request beta access today."
+    />
+
+    <title>Frontend Mentor | Suite landing page</title>
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/favicon-32x32.png"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700&amp;display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="index.css"
+    />
+  </head>
+  <body>
+    <header class="c-header">
+      <img
+        src="./assets/logo.svg"
+        alt="Suite"
+        width="79"
+        height="26"
+      />
+      <a
+        class="btn btn--border"
+        href="#"
+        >Request Beta Access</a
+      >
+    </header>
+
+    <main class="c-main">
+      <section
+        class="c-hero"
+        aria-labelledby="hero-title"
+      >
+        <div class="c-hero__content">
+          <h1
+            class="c-hero__title"
+            id="hero-title"
+          >
+            A <strong>super solution</strong> for your
+            <strong>business.</strong>
+          </h1>
+          <p class="c-hero__description">
+            Our marketing and sales automations help you scale your outreach to
+            get more leads for your company.
+          </p>
+          <a
+            class="c-hero__link btn btn--filled"
+            href="#"
+            >Request Beta Access</a
+          >
+        </div>
+
+        <picture class="c-hero__picture">
+          <source
+            media="(min-width: 48em)"
+            type="image/webp"
+            srcset="
+              ./assets/image-hero-portrait.webp,
+              ./assets/image-hero-portrait@2x.webp 2x
+            "
+            width="350"
+            height="600"
+          />
+          <source
+            media="(min-width: 48em)"
+            srcset="
+              ./assets/image-hero-portrait.png,
+              ./assets/image-hero-portrait@2x.png 2x
+            "
+            width="350"
+            height="600"
+          />
+          <source
+            type="image/webp"
+            srcset="
+              ./assets/image-hero-landscape.webp,
+              ./assets/image-hero-landscape@2x.webp 2x
+            "
+          />
+          <img
+            class="c-hero__image"
+            src="./assets/image-hero-landscape.png"
+            srcset="./assets/image-hero-landscape@2x.png 2x"
+            alt="Smartphone showing a bar chart that trends upwards"
+            width="343"
+            height="240"
+            fetchpriority="high"
+          />
+        </picture>
+
+        <dl class="c-stats">
+          <div class="c-stats__item">
+            <dt class="c-stats__label">Companies</dt>
+            <dd class="c-stats__value">2K+</dd>
+          </div>
+          <div class="c-stats__item">
+            <dt class="c-stats__label">Languages</dt>
+            <dd class="c-stats__value">8</dd>
+          </div>
+          <div class="c-stats__item">
+            <dt class="c-stats__label">Leads</dt>
+            <dd class="c-stats__value">1.2M</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section
+        class="c-testimonial"
+        aria-labelledby="testimonial-title"
+      >
+        <picture class="c-testimonial__picture">
+          <source
+            media="(min-width: 64em)"
+            type="image/webp"
+            srcset="
+              ./assets/image-jeremy-large.webp,
+              ./assets/image-jeremy-large@2x.webp 2x
+            "
+            width="361"
+            height="590"
+          />
+          <source
+            media="(min-width: 64em)"
+            srcset="
+              ./assets/image-jeremy-large.png,
+              ./assets/image-jeremy-large@2x.png 2x
+            "
+            width="361"
+            height="590"
+          />
+          <source
+            type="image/webp"
+            srcset="
+              ./assets/image-jeremy-small.webp,
+              ./assets/image-jeremy-small@2x.webp 2x
+            "
+          />
+          <img
+            class="c-testimonial__image"
+            src="./assets/image-jeremy-small.png"
+            srcset="./assets/image-jeremy-small@2x.png 2x"
+            alt="Jeremy Robinson writing on a smartphone with a stylus"
+            width="243"
+            height="395"
+            loading="lazy"
+          />
+        </picture>
+
+        <div class="c-testimonial__content">
+          <h2
+            class="c-testimonial__title"
+            id="testimonial-title"
+          >
+            It just <strong>works.</strong>
+          </h2>
+          <figure class="c-testimonial__figure">
+            <blockquote class="c-testimonial__quote">
+              <p>
+                “I really like how it is an all-in-one solution that handle many
+                of the tasks that you would normally need separate tools to do
+                the same job. This thing is a miracle worker.”
+              </p>
+            </blockquote>
+            <figcaption class="c-testimonial__author">
+              <span class="c-testimonial__name">Jeremy Robinson</span>
+              <span class="c-testimonial__role">CMO, Fylo</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="c-footer">
+      <div class="c-footer__wrapper">
+        <img
+          src="./assets/logo.svg"
+          alt="Suite"
+          width="79"
+          height="26"
+        />
+        <p class="c-footer__copyright">Copyright - Suite</p>
+        <ul
+          class="c-footer__social"
+          role="list"
+        >
+          <li>
+            <a
+              class="c-footer__link"
+              href="https://www.facebook.com/"
+            >
+              <img
+                src="./assets/icon-facebook.svg"
+                alt="Facebook"
+                width="20"
+                height="20"
+              />
+            </a>
+          </li>
+          <li>
+            <a
+              class="c-footer__link"
+              href="https://x.com/"
+            >
+              <img
+                src="./assets/icon-twitter.svg"
+                alt="Twitter"
+                width="20"
+                height="17"
+              />
+            </a>
+          </li>
+          <li>
+            <a
+              class="c-footer__link"
+              href="https://www.instagram.com/"
+            >
+              <img
+                src="./assets/icon-instagram.svg"
+                alt="Instagram"
+                width="20"
+                height="20"
+              />
+            </a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
