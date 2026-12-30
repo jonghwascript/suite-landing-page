@@ -1,0 +1,580 @@
+/* ===== 디자인 토큰 (Figma Design System) ===== */
+:root {
+  /* 색상 */
+  --color-neutral-900: #172339;
+  --color-neutral-500: #49566d;
+  --color-neutral-200: #f3ede7;
+  --color-neutral-0: #faf8f6;
+
+  /* Figma의 대각선(135deg) 그라디언트는 상자 비율만큼 눕는다.
+     235×60 버튼에서 실제로 그려지는 각도가 165.68deg */
+  --gradient-light: linear-gradient(
+    165.68deg,
+    #a060ff 0%,
+    #cb30e3 49.21%,
+    #ffa84e 100%
+  );
+
+  /* 간격 */
+  --space-050: 0.25rem; /* 4 */
+  --space-150: 0.75rem; /* 12 */
+  --space-200: 1rem; /* 16 */
+  --space-250: 1.25rem; /* 20 */
+  --space-300: 1.5rem; /* 24 */
+  --space-400: 2rem; /* 32 */
+  --space-500: 2.5rem; /* 40 */
+  --space-600: 3rem; /* 48 */
+  --space-800: 4rem; /* 64 */
+  --space-1000: 5rem; /* 80 */
+
+  /* 글자 크기 */
+  --font-size-100: 0.9375rem; /* 15 */
+  --font-size-200: 1rem; /* 16 */
+  --font-size-300: 1.125rem; /* 18 */
+  --font-size-400: 1.25rem; /* 20 */
+  --font-size-500: 3rem; /* 48 */
+
+  /* 둥글기 */
+  --radius-button: 6px;
+  --radius-card: 15px;
+
+  /* 페이지 공통 폭: 좌우 여백을 뺀 나머지, 단 최대 폭까지만 */
+  --page-gutter: var(--space-200);
+  --page-max: 30rem; /* 480: 큰 휴대폰에서 사진이 지나치게 커지지 않게 */
+  --page-width: min(100% - var(--page-gutter) * 2, var(--page-max));
+
+  /* 푸터 배경이 후기 카드 뒤로 올라가는 높이 */
+  --footer-overlap: 14.6875rem; /* 235 */
+}
+
+@media (min-width: 48em) {
+  :root {
+    --page-gutter: var(--space-400);
+    --page-max: 44rem; /* 704 */
+    --footer-overlap: 20rem; /* 320 */
+  }
+}
+
+@media (min-width: 64em) {
+  :root {
+    --page-max: 69.375rem; /* 1110 */
+    --footer-overlap: 15.9375rem; /* 255 */
+  }
+}
+
+/* ===== 리셋 ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ul,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+picture {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-neutral-0);
+  color: var(--color-neutral-900);
+  font-family: "Epilogue", sans-serif;
+  font-size: var(--font-size-200);
+  line-height: 1.5;
+}
+
+/* ===== 공통 ===== */
+/* 시안의 Focus 상태: 3px 띄우고 3px 테두리 */
+a:focus-visible {
+  outline: 3px solid var(--color-neutral-900);
+  outline-offset: 3px;
+}
+
+/* Epilogue는 글자가 위로 치우쳐 있어 시안도 위쪽 padding이 4px 더 크다 */
+.btn {
+  display: inline-block;
+  border-radius: var(--radius-button);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.btn--border {
+  /* 테두리 1px을 padding에서 빼서 전체 크기를 시안(높이 52)과 맞춤 */
+  padding-block: calc(var(--space-200) - 1px) calc(var(--space-150) - 1px);
+  /* 375px에서 20px, 320px에서 약 14.5px: 좁은 화면에서 로고와 겹치지 않게 줄어듦 */
+  padding-inline: calc(min(var(--space-250), 10vw - 1.09rem) - 1px);
+  border: 1px solid var(--color-neutral-900);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.btn--filled {
+  position: relative;
+  isolation: isolate;
+  padding: var(--space-250) var(--space-400) var(--space-200);
+  background-color: var(--color-neutral-900);
+  color: var(--color-neutral-0);
+}
+
+/* 그라디언트는 transition이 안 되므로 겹쳐 두고 opacity만 바꿈 */
+.btn--filled::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--gradient-light);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+/* 터치 기기에서 탭한 뒤 hover가 남는 것을 막음 */
+@media (hover: hover) {
+  .btn--border:hover {
+    background-color: var(--color-neutral-900);
+    color: var(--color-neutral-0);
+  }
+
+  .btn--filled:hover::before {
+    opacity: 1;
+  }
+
+  .c-footer__link:hover {
+    opacity: 0.5;
+  }
+}
+
+/* ===== 헤더 ===== */
+.c-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: var(--page-width);
+  margin-inline: auto;
+  padding-block-start: var(--space-300);
+}
+
+/* ===== 본문 ===== */
+/* 후기 사진의 블러가 화면 밖으로 나가 가로 스크롤이 생기는 것을 막음.
+   position + z-index: 푸터 배경 위에 카드를 올림 */
+.c-main {
+  position: relative;
+  z-index: 1;
+  overflow-x: clip;
+}
+
+/* ===== 히어로 ===== */
+.c-hero {
+  display: grid;
+  row-gap: var(--space-800);
+  width: var(--page-width);
+  margin-inline: auto;
+  margin-block-start: var(--space-800);
+}
+
+.c-hero__content {
+  position: relative;
+  z-index: 1; /* 제목이 사진 위로 겹침 */
+}
+
+/* 너비를 em으로 잡아 글자 크기와 상관없이 항상 "A super solution / for your business." 두 줄 */
+.c-hero__title {
+  position: relative;
+  width: 8.82em;
+  font-size: clamp(1.75rem, 100vw * 38 / 375, 2.375rem); /* 최대 38 */
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.0139em;
+}
+
+/* 제목 위 곡선: 모바일에서는 제목과 함께 줄어들도록 em 사용 */
+.c-hero__title::before {
+  content: "";
+  position: absolute;
+  top: -0.61em;
+  left: 4.41em;
+  width: 3.38em;
+  aspect-ratio: 128.453 / 16.123;
+  background: url("./assets/pattern-curved-line-1-small.svg") center / 100% 100%
+    no-repeat;
+}
+
+.c-hero__description {
+  max-width: 21.875rem; /* 350 */
+  margin-block-start: var(--space-300);
+  color: var(--color-neutral-500);
+  font-size: var(--font-size-300);
+  line-height: 1.6;
+  letter-spacing: 0.1px;
+}
+
+.c-hero__link {
+  margin-block-start: var(--space-500);
+}
+
+.c-hero__image {
+  width: 100%;
+  height: auto;
+}
+
+/* ===== 숫자 통계 ===== */
+.c-stats {
+  display: grid;
+  gap: var(--space-500);
+  text-align: center;
+}
+
+/* HTML은 dt(이름) → dd(값) 순서, 화면은 값이 위 */
+.c-stats__item {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-050);
+}
+
+.c-stats__value {
+  font-size: var(--font-size-500);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.c-stats__label {
+  color: var(--color-neutral-500);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+/* ===== 후기 ===== */
+.c-testimonial {
+  /* 사진이 카드 위로 튀어나오는 높이 */
+  --photo-overflow: 11.5625rem; /* 185 */
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-block-start: 17.8125rem; /* 285 */
+  padding: 0 var(--space-300) var(--space-500);
+  border-radius: var(--radius-card);
+  background-color: var(--color-neutral-900);
+  color: var(--color-neutral-0);
+  text-align: center;
+}
+
+.c-testimonial__picture {
+  position: relative;
+  isolation: isolate; /* 블러가 카드 배경 뒤로 숨지 않게 함 */
+  width: 15.75rem; /* 252 */
+  margin-block-start: calc(var(--photo-overflow) * -1);
+}
+
+.c-testimonial__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 360 / 590;
+}
+
+/* 사진 뒤 보라색 블러. top/left는 원의 중심 */
+.c-testimonial__picture::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--photo-overflow) + 7.875rem); /* 카드 윗변에서 126 아래 */
+  left: 50%;
+  width: 518px;
+  aspect-ratio: 1;
+  background: url("./assets/pattern-blur-small.svg") center / contain no-repeat;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* 사진과 글 사이 곡선 */
+.c-testimonial::before {
+  content: "";
+  flex-shrink: 0;
+  order: 1;
+  width: 66px;
+  height: 54px;
+  margin-block-start: 1.8125rem; /* 29 */
+  margin-inline-end: var(--space-400);
+  background: url("./assets/pattern-curved-line-2.svg") no-repeat;
+}
+
+.c-testimonial__content {
+  order: 2;
+  max-width: 38rem; /* 608 */
+  margin-block-start: 2.125rem; /* 34 */
+}
+
+.c-testimonial__title {
+  font-size: clamp(2.25rem, 100vw * 48 / 375, var(--font-size-500));
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.c-testimonial__figure {
+  margin-block-start: var(--space-400);
+}
+
+.c-testimonial__quote {
+  color: var(--color-neutral-200);
+  font-size: var(--font-size-400);
+  line-height: 1.6;
+  letter-spacing: 0.11px;
+}
+
+.c-testimonial__author {
+  margin-block-start: var(--space-300);
+  text-transform: uppercase;
+}
+
+.c-testimonial__name,
+.c-testimonial__role {
+  display: block;
+}
+
+.c-testimonial__name {
+  font-size: var(--font-size-300);
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}
+
+.c-testimonial__role {
+  color: var(--color-neutral-200);
+  letter-spacing: 2.5px;
+}
+
+/* ===== 푸터 ===== */
+/* 배경을 카드 뒤로 끌어올리고, 같은 값을 padding에 더해 내용 위치는 유지 */
+.c-footer {
+  --footer-gap: 3.5rem; /* 카드 아랫변 ~ 푸터 내용: 56 */
+
+  margin-block-start: calc(var(--footer-overlap) * -1);
+  padding-block: calc(var(--footer-overlap) + var(--footer-gap))
+    var(--space-500);
+  background-color: var(--color-neutral-200);
+}
+
+.c-footer__wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-400);
+  width: var(--page-width);
+  margin-inline: auto;
+}
+
+.c-footer__copyright {
+  color: var(--color-neutral-500);
+  font-size: var(--font-size-100);
+  line-height: 1.6;
+}
+
+.c-footer__social {
+  display: flex;
+  gap: var(--space-400);
+}
+
+.c-footer__link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 2px;
+  transition: opacity 0.2s;
+}
+
+/* 아이콘 크기는 그대로 두고 클릭 영역만 44×44로 넓힘 */
+.c-footer__link::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+}
+
+/* ===== 태블릿 (768px~) ===== */
+@media (min-width: 48em) {
+  .btn--border {
+    padding-inline: calc(var(--space-300) - 1px);
+  }
+
+  .c-header {
+    padding-block-start: var(--space-400);
+  }
+
+  .c-hero {
+    grid-template-columns: minmax(0, 1fr) 17.5rem; /* 사진 280 */
+    row-gap: var(--space-1000);
+    margin-block-start: var(--space-1000);
+  }
+
+  .c-hero__content {
+    padding-block-start: 5.4375rem; /* 87 */
+  }
+
+  /* 글 칸보다 넓어서 오른쪽 사진 위로 넘어감 (의도된 겹침) */
+  .c-hero__title {
+    font-size: 3.5rem; /* 56 */
+  }
+
+  .c-hero__title::before {
+    top: -3.71rem;
+    left: 18.03rem;
+    width: 288px;
+    aspect-ratio: 287.898 / 33.9008;
+    background-image: url("./assets/pattern-curved-line-1-large.svg");
+  }
+
+  .c-hero__description {
+    margin-block-start: var(--space-500);
+  }
+
+  .c-hero__link {
+    margin-block-start: var(--space-600);
+  }
+
+  .c-stats {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-800);
+  }
+
+  .c-testimonial {
+    --photo-overflow: 10.375rem; /* 166 */
+
+    width: var(--page-width);
+    margin-inline: auto;
+    margin-block-start: 16.625rem; /* 266 */
+    padding: 0 var(--space-600) var(--space-800);
+  }
+
+  .c-testimonial__content {
+    margin-block-start: 1.6875rem; /* 27 */
+  }
+
+  .c-footer {
+    --footer-gap: 4.9375rem; /* 79 */
+  }
+
+  .c-footer__wrapper {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+/* ===== 데스크톱 (1024px~) ===== */
+@media (min-width: 64em) {
+  .c-header {
+    padding-block-start: 3.125rem; /* 50 */
+  }
+
+  /* 사진만 고정 폭이고, 양옆 칸이 남은 공간을 시안 비율(474 : 286)로 나눔 */
+  .c-hero {
+    grid-template-columns: minmax(0, 474fr) 21.875rem minmax(0, 286fr);
+  }
+
+  .c-hero__content {
+    padding-block-start: 6.125rem; /* 98 */
+  }
+
+  .c-hero__title {
+    font-size: 4.5rem; /* 72 */
+  }
+
+  .c-hero__link {
+    margin-block-start: var(--space-800);
+  }
+
+  .c-stats {
+    grid-column: auto;
+    grid-template-columns: auto;
+    align-content: start;
+    padding-block-start: 6.6875rem; /* 107 */
+    padding-inline-start: 6rem; /* 96 */
+    text-align: start;
+  }
+
+  /* 여백 | 사진 | 곡선 | 글 | 여백: 사진과 글은 고정, 나머지는 시안 비율로 나눔 */
+  .c-testimonial {
+    --photo-overflow: 3.4375rem; /* 55 */
+
+    display: grid;
+    grid-template-columns:
+      minmax(0, 121fr) 22.5rem minmax(0, 153fr) 21.875rem
+      minmax(0, 125fr);
+    align-items: start;
+    margin-block-start: 11.875rem; /* 190 */
+    padding: 0;
+    text-align: start;
+  }
+
+  .c-testimonial__picture {
+    grid-area: 1 / 2;
+    align-self: end; /* 글이 길어져도 사진은 카드 바닥에 붙음 */
+    width: 100%;
+  }
+
+  .c-testimonial__picture::before {
+    top: 69.9%;
+    left: 47.2%;
+    width: 566px;
+    background-image: url("./assets/pattern-blur-large.svg");
+  }
+
+  .c-testimonial::before {
+    grid-area: 1 / 3;
+    margin-block-start: 10.0625rem; /* 161 */
+    margin-inline: 25.5% 0;
+  }
+
+  .c-testimonial__content {
+    grid-area: 1 / 4;
+    margin-block-start: 0;
+    padding-block: 5.5rem; /* 88 */
+  }
+
+  .c-footer {
+    --footer-gap: 6.5rem; /* 104 */
+
+    padding-block-end: var(--space-1000);
+  }
+}
+
+/* 움직임 줄이기를 설정한 사용자 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
