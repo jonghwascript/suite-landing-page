@@ -86,9 +86,53 @@ On desktop only the phone image has a fixed width. The columns beside it split t
 
 A `background` gradient can't transition from a solid color. The gradient sits on a `::before` layer instead, and only its `opacity` changes.
 
+The layer needs `z-index: -1` to stay behind the text, but that alone sends it behind the button's own background too. `isolation: isolate` makes the button a stacking context, so the order becomes background → gradient → text:
+
+```css
+.btn--filled {
+  position: relative;
+  isolation: isolate;
+}
+
+.btn--filled::before {
+  z-index: -1;
+}
+```
+
 **5. Make small icons easier to tap**
 
 The social icons stay 20px as designed, while an `::after` with `inset: -12px` extends each click area to 44 × 44px.
+
+**6. `position: relative` is often enough without `z-index`**
+
+A positioned element is painted above non-positioned ones, even with no `z-index`. The heading already had `position: relative` for its curved line, so it sat above the phone image by itself. I removed the extra `position` and `z-index` from its wrapper, and screenshots at four widths stayed identical.
+
+**7. Turn a Figma position into a center point**
+
+Figma's Y is the top edge of a shape. The glow is placed by its center with `translate(-50%, -50%)`, because the blurred SVG (518px) is much larger than the visible circle (246px) but both share the same center. So half the height is added to Y:
+
+```css
+.c-testimonial__picture::before {
+  /* Y 3 + radius 123 = 126px = 7.875rem */
+  top: calc(var(--photo-overflow) + 7.875rem);
+  transform: translate(-50%, -50%);
+}
+```
+
+**8. Read a focus ring from two shadows**
+
+Figma draws the focus state as a 3px shadow in the background color on top of a 6px navy one. What you see is a 3px gap and a 3px ring (6 − 3). `outline` with `outline-offset` gives the same look, and its transparent gap works on any background:
+
+```css
+a:focus-visible {
+  outline: 3px solid var(--color-neutral-900);
+  outline-offset: 3px;
+}
+```
+
+**9. Keep distance variables positive**
+
+`--photo-overflow` pulls the photo up in one rule and pushes the glow down in another. Storing the plain height and flipping it with `calc(var(--photo-overflow) * -1)` where needed keeps both rules easy to read.
 
 ### Continued development
 
