@@ -27,7 +27,16 @@ Users should be able to:
 
 ### Screenshot
 
+**Desktop (1440px)**
+
 ![Desktop (1440px) screenshot of the Suite landing page](./screenshot.jpg)
+
+| Tablet (768px) | Mobile (375px) |
+| :---: | :---: |
+| <img src="./screenshot-tablet.jpg" alt="Tablet (768px) screenshot of the Suite landing page" width="460" /> | <img src="./screenshot-mobile.jpg" alt="Mobile (375px) screenshot of the Suite landing page" width="230" /> |
+
+- **Tablet**: The stats move below the hero as a row of three, and the testimonial stacks with centered text.
+- **Mobile**: Everything becomes a single column, and the hero switches to the landscape image.
 
 ### Links
 
