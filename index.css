@@ -201,14 +201,9 @@ a:focus-visible {
   margin-block-start: var(--space-800);
 }
 
-.c-hero__content {
-  position: relative;
-  z-index: 1; /* 제목이 사진 위로 겹침 */
-}
-
 /* 너비를 em으로 잡아 글자 크기와 상관없이 항상 "A super solution / for your business." 두 줄 */
 .c-hero__title {
-  position: relative;
+  position: relative; /* 사진 위로 겹치게 하고, 곡선(::before)의 기준점이 됨 */
   width: 8.82em;
   font-size: clamp(1.75rem, 100vw * 38 / 375, 2.375rem); /* 최대 38 */
   font-weight: 400;
