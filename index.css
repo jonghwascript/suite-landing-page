@@ -43,7 +43,8 @@
   --page-max: 30rem; /* 480: 큰 휴대폰에서 사진이 지나치게 커지지 않게 */
   --page-width: min(100% - var(--page-gutter) * 2, var(--page-max));
 
-  /* 푸터 배경이 후기 카드 뒤로 올라가는 높이 */
+  /* 푸터 배경이 후기 카드 뒤로 올라가는 높이
+     = 카드 아랫변 − Footer 윗변 (Figma Mobile: 2170 − 1935 = 235) */
   --footer-overlap: 14.6875rem; /* 235 */
 }
 
@@ -203,6 +204,7 @@ a:focus-visible {
   row-gap: var(--space-800);
   width: var(--page-width);
   margin-inline: auto;
+  /*  부모인 .c-main을 뚫고 나간다(margin collapsing) */
   margin-block-start: var(--space-800);
 }
 
@@ -379,7 +381,12 @@ a:focus-visible {
 /* ===== 푸터 ===== */
 /* 배경을 카드 뒤로 끌어올리고, 같은 값을 padding에 더해 내용 위치는 유지 */
 .c-footer {
-  --footer-gap: 3.5rem; /* 카드 아랫변 ~ 푸터 내용: 56 */
+  /* 카드 아랫변 ~ 푸터 내용: 56
+     Figma에 적힌 값이 아니라 Mobile 프레임의 좌표로 계산한 거리 (소수점은 반올림)
+     푸터 내용 윗변: Footer Y 1935 + Footer Content Y 291.2 = 2226.2
+     카드 아랫변: Testimonial Section Y 1426 + H 744 = 2170
+     2226.2 − 2170 = 56.2. 태블릿(79)과 데스크톱(104)도 같은 방법 */
+  --footer-gap: 3.5rem;
 
   margin-block-start: calc(var(--footer-overlap) * -1);
   padding-block: calc(var(--footer-overlap) + var(--footer-gap))
